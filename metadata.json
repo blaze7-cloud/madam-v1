@@ -1,0 +1,6 @@
+{
+  "name": "Madam Cycle",
+  "description": "Evidence-based menstrual cycle, fertility tracking, and reproductive health platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

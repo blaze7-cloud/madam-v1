@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with cycle tracking parameters and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "goal": { "type": "string", "enum": ["understand_cycle", "avoid_pregnancy", "plan_pregnancy", "monitor_health"] },
+        "averageCycleLength": { "type": "number" },
+        "averagePeriodLength": { "type": "number" },
+        "lastPeriodStartDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "birthYear": { "type": "number" },
+        "age": { "type": "number" },
+        "onboardingCompleted": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "goal", "averageCycleLength", "averagePeriodLength"]
+    },
+    "CycleRecord": {
+      "title": "CycleRecord",
+      "description": "Recorded period or menstrual cycle",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "startDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "endDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "cycleLength": { "type": "number" },
+        "periodLength": { "type": "number" },
+        "isPredicted": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "startDate"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily symptom, flow, mood, and wellness log for a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "flow": { "type": "string", "enum": ["none", "spotting", "light", "medium", "heavy"] },
+        "symptoms": { "type": "array" },
+        "moods": { "type": "array" },
+        "cervicalMucus": { "type": "string", "enum": ["dry", "sticky", "creamy", "egg_white", "watery"] },
+        "basalBodyTemp": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "loggedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document storing cycle settings and preferences"
+    },
+    "/users/{userId}/cycles/{cycleId}": {
+      "schema": "CycleRecord",
+      "description": "Historical and predicted cycle records for a user"
+    },
+    "/users/{userId}/dailyLogs/{logId}": {
+      "schema": "DailyLog",
+      "description": "Daily symptoms, flow, and mood logs"
+    }
+  }
+}
